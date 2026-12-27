@@ -214,46 +214,28 @@ nav > a {
 }
 
 .marcas-grid {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 60px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    gap: 12px;
 }
-
-.marca-logo {
-    height: 75px;
-    opacity: 1;
-    filter: none;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-    animation: none;
+.marcas-grid li {
+    padding: 20px 2px;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    background: #f5f5f5;
+    border-bottom: 3px solid #ef8024;
+    border-radius: 8px;
 }
-
-@media (hover: hover) {
-    .marca-logo {
-        animation: pulse-logo 3.6s ease-in-out infinite;
-    }
+@media (max-width: 960px) {
+    .marcas-grid { grid-template-columns: repeat(3, 1fr); }
 }
-
-.marca-logo[alt="Lubrax"],
-.marca-logo[alt="Mobil"],
-.marca-logo[alt="Motorcraft"],
-.marca-logo[alt="Acdelco"] {
-    height: 90px;
-}
-
-.marca-logo:hover {
-    transform: scale(1.18);
-    opacity: 1;
-}
-
-@keyframes pulse-logo {
-    0%, 100% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.08);
-    }
+@media (max-width: 540px) {
+    .marcas-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ============================================================
@@ -908,3 +890,4 @@ nav > a {
     content-visibility: auto;
     contain-intrinsic-size: 1px 800px;
 }
+
